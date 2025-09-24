@@ -21,7 +21,7 @@ export default function TodoApp() {
     const savedTasks = localStorage.getItem('todo-tasks');
     if (savedTasks) {
       try {
-        const parsedTasks = JSON.parse(savedTasks).map((task: any) => ({
+        const parsedTasks = JSON.parse(savedTasks).map((task: Task & { createdAt: string }) => ({
           ...task,
           createdAt: new Date(task.createdAt)
         }));
